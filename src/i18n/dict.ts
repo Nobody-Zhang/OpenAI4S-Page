@@ -96,7 +96,7 @@ export const ui = {
     h7_t: 'Read-only session sharing',
     h7_d: 'Publish a session as a snapshot that anyone with the link can view and import, through a relay you run. The daemon never binds a public port; it dials out. Memories, permission state and keys never leave.',
     h8_t: 'Science database connectors',
-    h8_d: 'Ten normalized public-database connectors: Zenodo, UniProt, RCSB PDB, Ensembl, ChEMBL, PubChem, arXiv, OpenAlex, STRING and BindingDB. Each retrieved record carries where it came from and when, without the API key that fetched it.',
+    h8_d: 'Eighteen normalized public-database connectors, including UniProt, RCSB PDB, Ensembl, ChEMBL, PubChem, PubMed, ClinVar, ClinicalTrials.gov, arXiv, bioRxiv and OpenAlex. Each retrieved record carries where it came from and when, without the API key that fetched it.',
     h9_t: 'Agentic RL runtime',
     h9_d: 'An external trainer can drive OpenAI4S as its environment: the agent executes with its real tools and kernels, and each rollout is recorded as an append-only Science Trajectory with deterministic JSON/JSONL/ATIF exports. Rewards and costs are separate records, so re-scoring never rewrites execution history.',
 
@@ -271,7 +271,7 @@ export const ui = {
     h7_t: '只读会话共享',
     h7_d: '把一个会话发布成快照，拿到链接的人可以查看并导入，全程经由你自己运行的 relay。守护进程从不监听公网端口，只向外拨号；记忆、权限状态与 Key 一律不外流。',
     h8_t: '科学数据库连接器',
-    h8_d: '十个规范化的公共数据库连接器：Zenodo、UniProt、RCSB PDB、Ensembl、ChEMBL、PubChem、arXiv、OpenAlex、STRING 与 BindingDB。检索到的每条记录都自带来源与时间，但不带取回它的 API Key。',
+    h8_d: '十八个规范化的公共数据库连接器，包括 UniProt、RCSB PDB、Ensembl、ChEMBL、PubChem、PubMed、ClinVar、ClinicalTrials.gov、arXiv、bioRxiv 与 OpenAlex。检索到的每条记录都自带来源与时间，但不带取回它的 API Key。',
     h9_t: '智能体强化学习运行时',
     h9_d: '外部 Trainer 可以把 OpenAI4S 当作 RL 环境：Agent 用真实的工具与内核执行，每次 rollout 记录成只追加的 Science Trajectory，并导出确定性的 JSON/JSONL/ATIF。reward 与 cost 是独立记录，重新打分不会改写执行历史。',
 
