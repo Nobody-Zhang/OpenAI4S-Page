@@ -100,6 +100,13 @@
   padding: 0 5px;
 }
 
+/* The open menu is laid out from the top of the viewport. With the
+   announcement bar above the header, the logo row would sit under the
+   first link, so the bar is hidden while the menu is open. */
+body.overflow-hidden .o4s-announce {
+  display: none;
+}
+
 .dropdown:focus .dropdown-menu,
 .dropdown:focus-within .dropdown-menu,
 .dropdown:hover .dropdown-menu {
