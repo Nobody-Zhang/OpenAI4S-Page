@@ -7,11 +7,7 @@ interface Props {
   class?: string;
 }
 
-const {
-  label = 'kernel · python3 · host.rpc',
-  live = 'alive',
-  class: className = '',
-} = Astro.props;
+const { label = 'kernel · python3 · host.rpc', live = 'alive', class: className = '' } = Astro.props;
 ---
 
 <div class:list={['o4s-hero-terminal', className]}>
@@ -129,16 +125,8 @@ const {
     border-radius: calc(var(--ht-radius) - var(--ht-pad));
     overflow: hidden;
     background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--o4s-cyan) 10%, transparent) 0%,
-        transparent 42%
-      ),
-      radial-gradient(
-        120% 80% at 100% 0%,
-        color-mix(in srgb, var(--o4s-violet) 8%, transparent),
-        transparent 55%
-      ),
+      linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 10%, transparent) 0%, transparent 42%),
+      radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--o4s-violet) 8%, transparent), transparent 55%),
       var(--o4s-code-bg);
   }
 
@@ -170,7 +158,9 @@ const {
     z-index: 5;
     pointer-events: none;
     filter: drop-shadow(0 0 5px var(--o4s-glow-strong));
-    transition: opacity 0.25s ease, filter 0.25s ease;
+    transition:
+      opacity 0.25s ease,
+      filter 0.25s ease;
   }
 
   .o4s-hero-terminal:hover .o4s-hero-terminal__corner {
@@ -207,13 +197,7 @@ const {
     pointer-events: none;
     opacity: 0.4;
     mix-blend-mode: overlay;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      var(--o4s-scan) 2px,
-      var(--o4s-scan) 4px
-    );
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--o4s-scan) 2px, var(--o4s-scan) 4px);
   }
 
   /* chrome head */
@@ -225,11 +209,7 @@ const {
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.72rem 1.15rem 0.68rem;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--o4s-cyan) 7%, transparent) 0%,
-      transparent 100%
-    );
+    background: linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 7%, transparent) 0%, transparent 100%);
     border-bottom: 1px solid color-mix(in srgb, var(--o4s-cyan) 12%, var(--o4s-border));
     font-family: var(--aw-font-mono), ui-monospace, monospace;
   }
@@ -340,12 +320,7 @@ const {
     z-index: 1;
     pointer-events: none;
     opacity: 0.7;
-    background: linear-gradient(
-      180deg,
-      transparent,
-      color-mix(in srgb, var(--o4s-cyan) 14%, transparent),
-      transparent
-    );
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--o4s-cyan) 14%, transparent), transparent);
     animation: o4s-ht-scan 5.5s ease-in-out infinite;
   }
 

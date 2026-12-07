@@ -31,13 +31,13 @@ const { language, textDirection } = I18N;
     <script is:inline>
       (function () {
         try {
-          var k = 'o4s-lang';
-          var s = localStorage.getItem(k);
-          var lang = s === 'zh' || s === 'en' ? s : /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+          const k = 'o4s-lang';
+          const s = localStorage.getItem(k);
+          const lang = s === 'zh' || s === 'en' ? s : /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
           document.documentElement.setAttribute('data-lang', lang);
           document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
           document.documentElement.classList.add('dark');
-        } catch (e) {
+        } catch {
           document.documentElement.setAttribute('data-lang', 'en');
           document.documentElement.classList.add('dark');
         }

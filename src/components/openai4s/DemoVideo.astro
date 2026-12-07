@@ -55,8 +55,7 @@ const a11yName = caption || label;
       poster={poster}
       data-src={src}
       tabindex="-1"
-      aria-label={`Demo session: ${a11yName}`}
-    ></video>
+      aria-label={`Demo session: ${a11yName}`}></video>
 
     <!-- Play / expand control -->
     <button type="button" class="o4s-video-play" data-demo-expand aria-label={`Play and expand demo: ${a11yName}`}>
@@ -281,7 +280,11 @@ const a11yName = caption || label;
     position: relative;
     overflow: hidden;
     background:
-      radial-gradient(120% 80% at 50% 20%, color-mix(in srgb, var(--o4s-demo-accent) 10%, transparent), transparent 55%),
+      radial-gradient(
+        120% 80% at 50% 20%,
+        color-mix(in srgb, var(--o4s-demo-accent) 10%, transparent),
+        transparent 55%
+      ),
       #020617;
     isolation: isolate;
   }

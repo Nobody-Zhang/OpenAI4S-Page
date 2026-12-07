@@ -147,8 +147,7 @@ body {
   border: 1px solid color-mix(in srgb, var(--o4s-cyan) 22%, var(--o4s-border));
   border-radius: 1rem;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 6%, transparent) 0%, transparent 40%),
-    var(--o4s-code-bg);
+    linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 6%, transparent) 0%, transparent 40%), var(--o4s-code-bg);
   overflow: hidden;
   min-width: 0;
   max-width: 100%;
@@ -196,8 +195,11 @@ body {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.65rem 1rem;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 8%, var(--o4s-head-bg)) 0%, var(--o4s-head-bg) 100%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--o4s-cyan) 8%, var(--o4s-head-bg)) 0%,
+    var(--o4s-head-bg) 100%
+  );
   border-bottom: 1px solid color-mix(in srgb, var(--o4s-cyan) 15%, var(--o4s-border));
   font-family: var(--aw-font-mono), ui-monospace, monospace;
   font-size: 0.72rem;
@@ -422,13 +424,7 @@ body {
 }
 
 .o4s-scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    var(--o4s-scan) 2px,
-    var(--o4s-scan) 4px
-  );
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(--o4s-scan) 2px, var(--o4s-scan) 4px);
   opacity: 0.45;
   pointer-events: none;
   mix-blend-mode: overlay;
@@ -852,12 +848,7 @@ body {
   right: 0;
   top: -30%;
   height: 28%;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in srgb, var(--o4s-cyan) 12%, transparent),
-    transparent
-  );
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--o4s-cyan) 12%, transparent), transparent);
   animation: o4s-scan-sweep 5.5s ease-in-out infinite;
   pointer-events: none;
   opacity: 0.7;
@@ -899,8 +890,7 @@ body {
 .o4s-hero-frame__inner {
   border-radius: calc(1.25rem - 1px);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 8%, transparent), transparent 40%),
-    var(--o4s-code-bg);
+    linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 8%, transparent), transparent 40%), var(--o4s-code-bg);
   overflow: hidden;
   position: relative;
 }
@@ -1217,7 +1207,11 @@ body {
 /* Announcement bar */
 .o4s-announce {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--o4s-cyan) 12%, transparent), color-mix(in srgb, var(--o4s-violet) 12%, transparent)),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--o4s-cyan) 12%, transparent),
+      color-mix(in srgb, var(--o4s-violet) 12%, transparent)
+    ),
     var(--aw-color-bg-page-alt);
   border-bottom: 1px solid color-mix(in srgb, var(--o4s-cyan) 20%, var(--o4s-border));
 }
@@ -1231,12 +1225,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 30%,
-    color-mix(in srgb, white 18%, transparent) 48%,
-    transparent 65%
-  );
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, white 18%, transparent) 48%, transparent 65%);
   transform: translateX(-130%) skewX(-14deg);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
