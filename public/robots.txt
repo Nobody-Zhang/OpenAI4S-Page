@@ -1,2 +1,6 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://openai4s.org/sitemap-index.xml
+Sitemap: https://openai4s.org/docs/sitemap.xml
+Sitemap: https://openai4s.org/std/sitemap.xml
