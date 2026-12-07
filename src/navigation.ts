@@ -4,12 +4,12 @@ const STD = '/std/';
 
 export const headerData = {
   links: [
-    { text: 'Paradigm', textZh: '范式', href: '#paradigm' },
-    { text: 'Demos', textZh: '演示', href: '#demos' },
-    { text: 'Architecture', textZh: '架构', href: '#architecture' },
-    { text: 'Skills', textZh: '技能', href: '#skills' },
-    { text: 'Pricing', textZh: '定价', href: '#pricing' },
-    { text: 'Quickstart', textZh: '启动', href: '#quickstart' },
+    { text: 'Paradigm', textZh: '范式', href: '/#paradigm' },
+    { text: 'Demos', textZh: '演示', href: '/#demos' },
+    { text: 'Architecture', textZh: '架构', href: '/#architecture' },
+    { text: 'Skills', textZh: '技能', href: '/#skills' },
+    { text: 'Pricing', textZh: '定价', href: '/#pricing' },
+    { text: 'Quickstart', textZh: '启动', href: '/#quickstart' },
     { text: 'Std', textZh: '标准库', href: STD },
     { text: 'Docs', textZh: '文档', href: DOCS },
   ],
@@ -24,11 +24,11 @@ export const footerData = {
       title: 'Product',
       titleZh: '产品',
       links: [
-        { text: 'Paradigm', textZh: '范式', href: '#paradigm' },
-        { text: 'Demos', textZh: '演示', href: '#demos' },
-        { text: 'Skills', textZh: '技能', href: '#skills' },
-        { text: 'Pricing', textZh: '定价', href: '#pricing' },
-        { text: 'Quickstart', textZh: '启动', href: '#quickstart' },
+        { text: 'Paradigm', textZh: '范式', href: '/#paradigm' },
+        { text: 'Demos', textZh: '演示', href: '/#demos' },
+        { text: 'Skills', textZh: '技能', href: '/#skills' },
+        { text: 'Pricing', textZh: '定价', href: '/#pricing' },
+        { text: 'Quickstart', textZh: '启动', href: '/#quickstart' },
       ],
     },
     {
