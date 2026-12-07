@@ -1,8 +1,8 @@
 ---
 /**
- * Dual-loop architecture visualization for OpenAI4S Code-as-Action.
- * Outer loop: LLM → safety → kernel → artifacts (fold back / finish)
- * Inner loop: kernel ↔ host RPC (mid-cell synchronous tools)
+ * Dual-loop architecture visualization for the OpenAI4S hybrid action engine.
+ * Outer loop: LLM → action router (JSON tool batch, finalize, or one cell) → safety → kernel → observation
+ * Inner loop: Python kernel ↔ host RPC (mid-cell synchronous calls)
  *
  * Pure Astro + CSS (SVG). No runtime deps.
  */
@@ -22,41 +22,50 @@ const stages = [
   {
     id: 'llm',
     label: 'LLM',
-    sub: 'emit code cell',
+    sub: 'action router',
     tone: 'cyan' as const,
-    detail: 'prose + one Python/R cell',
+    detail: 'JSON tool batch, finalize, or one cell',
   },
   {
     id: 'safety',
     label: 'Safety',
     sub: 'pre-exec screen',
     tone: 'amber' as const,
-    detail: 'classifier gates every cell',
+    detail: 'classifier screens each cell',
   },
   {
     id: 'kernel',
     label: 'Kernel',
-    sub: 'exec · persist',
+    sub: 'Python · R',
     tone: 'neon' as const,
-    detail: 'namespace stays resident',
+    detail: 'persistent; namespace stays resident',
   },
   {
     id: 'rpc',
     label: 'Host RPC',
-    sub: 'tools · fold · llm',
+    sub: 'llm · fold · …',
     tone: 'violet' as const,
-    detail: 'sync mid-cell calls',
+    detail: 'sync mid-cell calls (Python)',
   },
   {
     id: 'artifacts',
     label: 'Artifacts',
-    sub: 'stdout · files · fold',
+    sub: 'versioned',
     tone: 'cyan' as const,
-    detail: 'summary back to context',
+    detail: 'observation back to the model',
   },
 ];
 
-const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host.save_artifact', 'host.submit_output'];
+const rpcChips = [
+  'host.web_search',
+  'host.read_file',
+  'host.llm',
+  'host.delegate',
+  'host.compute',
+  'host.fold',
+  'host.save_artifact',
+  'host.submit_output',
+];
 ---
 
 <figure
@@ -70,7 +79,7 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
       <span class="o4s-arch__title" id={`${uid}-title`}>architecture · dual loop</span>
     </span>
     <span class="o4s-arch__chrome-right">
-      <span class="o4s-arch__live"><span class="o4s-arch__led"></span>code-as-action</span>
+      <span class="o4s-arch__live"><span class="o4s-arch__led"></span>hybrid</span>
     </span>
   </figcaption>
 
@@ -78,11 +87,11 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
     !hideLegend && (
       <div class="o4s-arch__legend" aria-hidden="true">
         <span class="o4s-arch__legend-chip o4s-arch__legend-chip--outer">
-          <span class="o4s-arch__legend-swatch"></span>
+          <span class="o4s-arch__legend-swatch" />
           outer · model turn
         </span>
         <span class="o4s-arch__legend-chip o4s-arch__legend-chip--inner">
-          <span class="o4s-arch__legend-swatch"></span>
+          <span class="o4s-arch__legend-swatch" />
           inner · host RPC
         </span>
       </div>
@@ -91,22 +100,33 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
 
   <div class="o4s-arch__stage">
     <!-- Desktop / tablet diagram -->
-    <div class="o4s-arch__diagram" role="img" aria-label="OpenAI4S dual-loop flow: LLM emits a code cell, safety screens it, the persistent kernel executes, mid-cell host RPC tools run, artifacts and summaries fold back to the model.">
-      <svg class="o4s-arch__wires" viewBox="0 0 1000 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+    <div
+      class="o4s-arch__diagram"
+      role="img"
+      aria-label="OpenAI4S dual-loop flow: the model's reply goes through an action router; native JSON tool calls run in the control plane, or one Python/R cell is screened by the safety classifier and runs in a persistent kernel, a Python cell makes synchronous host RPC calls mid-cell, and the observation returns to the model."
+    >
+      <svg
+        class="o4s-arch__wires"
+        viewBox="0 0 1000 420"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        preserveAspectRatio="xMidYMid meet"
+      >
         <defs>
           <linearGradient id={`${uid}-outer`} x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#22d3ee" />
-            <stop offset="0.45" stop-color="#67e8f9" />
-            <stop offset="0.75" stop-color="#a78bfa" />
-            <stop offset="1" stop-color="#22d3ee" />
+            <stop stop-color="#22d3ee"></stop>
+            <stop offset="0.45" stop-color="#67e8f9"></stop>
+            <stop offset="0.75" stop-color="#a78bfa"></stop>
+            <stop offset="1" stop-color="#22d3ee"></stop>
           </linearGradient>
           <linearGradient id={`${uid}-inner`} x1="420" y1="120" x2="700" y2="300" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#a78bfa" />
-            <stop offset="1" stop-color="#34d399" />
+            <stop stop-color="#a78bfa"></stop>
+            <stop offset="1" stop-color="#34d399"></stop>
           </linearGradient>
           <linearGradient id={`${uid}-return`} x1="900" y1="80" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#a78bfa" stop-opacity="0.9" />
-            <stop offset="1" stop-color="#22d3ee" stop-opacity="0.55" />
+            <stop stop-color="#a78bfa" stop-opacity="0.9"></stop>
+            <stop offset="1" stop-color="#22d3ee" stop-opacity="0.55"></stop>
           </linearGradient>
           <filter id={`${uid}-glow`} x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="2.2" result="b"></feGaussianBlur>
@@ -200,18 +220,32 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
         </g>
 
         <!-- loop labels along paths -->
-        <text class="o4s-arch__svg-label" x="500" y="388" text-anchor="middle">outer loop · continue or host.submit_output()</text>
-        <text class="o4s-arch__svg-label o4s-arch__svg-label--violet" x="640" y="230" text-anchor="start">inner · sync RPC</text>
+        <text class="o4s-arch__svg-label" x="500" y="388" text-anchor="middle"
+          >outer loop · until finalize_response or host.submit_output()</text
+        >
+        <text class="o4s-arch__svg-label o4s-arch__svg-label--violet" x="640" y="230" text-anchor="start"
+          >inner · sync RPC (Python)</text
+        >
 
         <!-- pulse packets along outer path -->
         <circle class="o4s-arch__packet o4s-arch__packet--a" r="3.5" fill="#22d3ee">
           <animateMotion dur="4.5s" repeatCount="indefinite" path="M100 118 H255 H465 H685 H900"></animateMotion>
         </circle>
         <circle class="o4s-arch__packet o4s-arch__packet--b" r="3" fill="#a78bfa">
-          <animateMotion dur="6s" begin="1.2s" repeatCount="indefinite" path="M900 155 C940 155 960 200 960 240 C960 320 900 355 500 355 C160 355 40 310 40 230 C40 170 70 145 100 130"></animateMotion>
+          <animateMotion
+            dur="6s"
+            begin="1.2s"
+            repeatCount="indefinite"
+            path="M900 155 C940 155 960 200 960 240 C960 320 900 355 500 355 C160 355 40 310 40 230 C40 170 70 145 100 130"
+          ></animateMotion>
         </circle>
         <circle class="o4s-arch__packet o4s-arch__packet--c" r="3" fill="#34d399">
-          <animateMotion dur="2.8s" begin="0.4s" repeatCount="indefinite" path="M520 168 C520 210 520 230 520 255 C540 270 560 270 560 255 C600 230 620 200 620 168 C580 155 540 155 520 168"></animateMotion>
+          <animateMotion
+            dur="2.8s"
+            begin="0.4s"
+            repeatCount="indefinite"
+            path="M520 168 C520 210 520 230 520 255 C540 270 560 270 560 255 C600 230 620 200 620 168 C580 155 540 155 520 168"
+          ></animateMotion>
         </circle>
       </svg>
 
@@ -219,14 +253,19 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
       <ol class="o4s-arch__nodes">
         {
           stages.map((s, i) => (
-            <li class:list={['o4s-arch__node', `o4s-arch__node--${s.tone}`, `o4s-arch__node--${s.id}`]} style={`--i:${i}`}>
-              <span class="o4s-arch__node-ring" aria-hidden="true"></span>
+            <li
+              class:list={['o4s-arch__node', `o4s-arch__node--${s.tone}`, `o4s-arch__node--${s.id}`]}
+              style={`--i:${i}`}
+            >
+              <span class="o4s-arch__node-ring" aria-hidden="true" />
               <span class="o4s-arch__node-core">
                 <strong>{s.label}</strong>
                 <span>{s.sub}</span>
                 {!compact && <em>{s.detail}</em>}
               </span>
-              <span class="o4s-arch__node-idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="o4s-arch__node-idx" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
             </li>
           ))
         }
@@ -249,7 +288,7 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
             </div>
             {i < stages.length - 1 && (
               <div class="o4s-arch__stack-link" aria-hidden="true">
-                <span class="o4s-arch__stack-dash"></span>
+                <span class="o4s-arch__stack-dash" />
               </div>
             )}
           </li>
@@ -258,11 +297,11 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
       <li class="o4s-arch__stack-note">
         <span class="o4s-arch__stack-note-inner">
           <strong>inner loop</strong>
-          mid-cell, kernel ⇄ host RPC (sync tools)
+          mid-cell, Python kernel ⇄ host RPC (sync calls)
         </span>
         <span class="o4s-arch__stack-note-inner o4s-arch__stack-note-inner--outer">
           <strong>outer loop</strong>
-          artifacts fold back until host.submit_output()
+          observations return until finalize_response or host.submit_output()
         </span>
       </li>
     </ol>
@@ -271,11 +310,22 @@ const rpcChips = ['host.web_search', 'host.bash', 'host.llm', 'host.fold', 'host
   {
     !compact && (
       <div class="o4s-arch__footer">
-        <p class="o4s-arch__footer-copy">
-          The model emits <strong>one code cell</strong>. A pre-exec <strong>safety</strong> classifier screens it, then
-          it runs in the <strong>persistent kernel</strong> — namespace persists, big objects stay resident. Mid-cell,
-          code makes synchronous <strong>host RPC</strong> calls. The host collects stdout &amp; artifacts; the outer
-          loop continues or finishes on <code>host.submit_output()</code>.
+        <p class="o4s-arch__footer-copy o4s-i18n-en">
+          Each model reply goes through one <strong>action router</strong>. Native <strong>JSON tool calls</strong> run
+          in the control plane (permissions, metadata, external services) and are recorded in an append-only Action
+          Ledger; they take priority. Otherwise exactly <strong>one Python or R cell</strong> runs: a pre-exec
+          <strong>safety</strong> classifier screens it, then it executes in a <strong>persistent kernel</strong> whose
+          namespace persists between cells. While a Python cell runs it can make synchronous
+          <strong>host RPC</strong> calls. Results return to the model as an observation. A Python cell completes the
+          run with <code>host.submit_output()</code>; a tool-only reply completes with <code>finalize_response</code>.
+        </p>
+        <p class="o4s-arch__footer-copy o4s-i18n-zh">
+          模型的每次回复都经过同一个<strong>动作路由</strong>。原生 <strong>JSON 工具调用</strong>
+          在控制平面执行（权限、元数据、外部服务），并记入追加式 Action Ledger，且优先处理。否则只运行
+          <strong>一个 Python 或 R 单元</strong>：执行前<strong>安全</strong>分类器先筛查，再在<strong>持久内核</strong>
+          中执行，命名空间跨单元保留。Python 单元运行期间可以同步发起 <strong>host RPC</strong>{' '}
+          调用。结果作为观察返回给模型。Python 单元用
+          <code>host.submit_output()</code> 完成运行；纯工具回复用 <code>finalize_response</code> 完成。
         </p>
         <div class="o4s-arch__chips">
           {rpcChips.map((c) => (
