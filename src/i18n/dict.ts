@@ -32,8 +32,8 @@ export const nav = {
 export const ui = {
   en: {
     // announcement
-    ann_label: 'v1.0.3',
-    ann_body: 'Security release: Cell network traffic now goes through a checked egress proxy',
+    ann_label: 'v1.0.5',
+    ann_body: 'Security release: if several people share your server, upgrade it now',
     ann_cta: 'Release notes »',
 
     // hero
@@ -50,8 +50,8 @@ export const ui = {
     hero_lead:
       'An open-source scientific research agent. Provider-native JSON tool calls handle orchestration, permissions and approvals; computation runs as Python or R cells in persistent kernels, and a running Python cell can call the in-kernel host API. It can run on Doubao via Volcengine Ark’s ¥9.9/month plan (≈ US$1.4).',
     hero_cta_star: 'Star on GitHub',
-    hero_cta_clone: 'Install v1.0.3',
-    hero_status: 'v1.0.3 · MIT · pure-stdlib core · Python ≥ 3.11',
+    hero_cta_clone: 'Install v1.0.5',
+    hero_status: 'v1.0.5 · MIT · pure-stdlib core · Python ≥ 3.11',
     hero_chip_1: 'JSON control plane',
     hero_chip_2: 'persistent Python/R kernels',
     hero_chip_3: 'host RPC',
@@ -76,9 +76,9 @@ export const ui = {
 
     // highlights
     highlights_badge: 'SPEC',
-    highlights_badge_v: 'v1.0.3',
+    highlights_badge_v: 'v1.0.5',
     highlights_title_a: 'What ships',
-    highlights_title_b: 'in 1.0.3.',
+    highlights_title_b: 'in 1.0.5.',
     highlights_sub: 'Nine parts of the current release, each described in the repository’s README and docs.',
 
     h1_t: 'Hybrid action engine',
@@ -87,8 +87,8 @@ export const ui = {
     h2_d: 'ark (doubao · glm · kimi · deepseek), stepfun (Step Plan), official chatgpt · openai_responses · claude · gemini, and ollama (cloud or local), behind a single host.llm; switch from the UI.',
     h3_t: 'Scientific workbench',
     h3_d: 'Live streaming, versioned artifacts with provenance, an Action Timeline, and a Notebook that is read-only by default. Branch fork/activate/revert, 2D chemistry/genome/sequence/MSA/LaTeX renderers, 3D structures in 3Dmol, and Markdown or .ipynb export.',
-    h4_t: '614 bundled Skills',
-    h4_d: '53 curated recipes for GPU/model science, research workflows and platform operations, plus all 561 recipes of the pinned MIT-licensed GPTomics/bioSkills collection. The large collection is searched on demand.',
+    h4_t: '618 bundled Skills',
+    h4_d: '57 curated recipes for GPU/model science, materials data, research workflows and platform operations, plus all 561 recipes of the pinned MIT-licensed GPTomics/bioSkills collection. The large collection is searched on demand.',
     h5_t: 'OpenMHS simulated lab',
     h5_d: 'A Lab tab for the OpenMHS market’s 799 devices: 315 hardware devices on fake backends and 484 simulations, with endpoint-enforced limits, e-stops and hash-chained receipts. Installing, start/stop and e-stop stay human actions.',
     h6_t: 'BYOC remote compute',
@@ -122,17 +122,17 @@ export const ui = {
 
     // skills
     skills_badge: 'SKILLS',
-    skills_badge_v: '614 BUNDLED',
+    skills_badge_v: '618 BUNDLED',
     skills_title_a: 'Skills are',
     skills_title_b: 'recipes of code.',
     skills_sub:
-      'Not JSON schemas: a Skill is a SKILL.md with an optional kernel.py. 614 are bundled, 53 curated plus the 561 pinned bioSkills recipes. A selection of the curated set is below.',
+      'Not JSON schemas: a Skill is a SKILL.md with an optional kernel.py. 618 are bundled, 57 curated plus the 561 pinned bioSkills recipes. A selection of the curated set is below.',
     skills_npx:
-      'The same Skills work outside OpenAI4S. Install the 53 curated ones into Claude Code (~/.claude/skills):',
+      'The same Skills work outside OpenAI4S. Install the 57 curated ones into Claude Code (~/.claude/skills):',
     skills_g1: 'Structure prediction',
     skills_g2: 'Sequence · omics · docking',
     skills_g3: 'Protein design',
-    skills_g4: 'Chemistry · simulation',
+    skills_g4: 'Chemistry · materials',
     skills_g5: 'Data & empirical analysis',
     skills_g6: 'Research workflow + platform',
 
@@ -160,9 +160,9 @@ export const ui = {
     qs_title_b: 'from source.',
     qs_note:
       'No API key is needed to boot: set your model in the UI (Settings → Models). For the full Python + R kernels, install micromamba, mamba or conda and run ./setup.sh --with-kernel-envs. One-shot without the UI: uv run openai4s run "…" -v.',
-    qs_channels: 'Or install a 1.0.3 package',
+    qs_channels: 'Or install a 1.0.5 package',
     qs_channels_note:
-      'The DMG is ad-hoc signed, not notarized. PyPI and source installs need Python 3.11 or newer; the desktop packages and the container bring their own. Upgrading from 1.0.2 or earlier: stop the daemon and back up the data directory first. 1.0.3 moves the database to schema 52, and going back is unsupported.',
+      'The DMG is ad-hoc signed, not notarized. PyPI and source installs need Python 3.11 or newer; the desktop packages and the container bring their own. Upgrading: stop the daemon and back up the whole data directory first. The first start of 1.0.5 moves the database to schema 54, and earlier versions refuse it; to go back, restore the backup.',
     qs_docs: 'Full documentation →',
 
     // faq
@@ -184,10 +184,10 @@ export const ui = {
       'No local GPU is required. With a configured provider you dispatch GPU jobs to your own machines via ssh:&lt;alias&gt;, or through the bundled NVIDIA NIM integration. host.fold calls a folding service you register over SSH and returns a validated PDB with per-residue pLDDT; with no service configured it errors instead of inventing a structure.',
     faq5_t: 'Is the core really dependency-free?',
     faq5_d:
-      'Yes. The engine and web server are pure stdlib (http.server + a hand-rolled WebSocket, no framework), and the LLM client speaks OpenAI / Anthropic / Gemini over urllib. The optional science extra pins numpy, pandas and matplotlib. PyPI and source installs need Python 3.11 or newer.',
+      'Yes. The engine and web server are pure stdlib (http.server + a hand-rolled WebSocket, no framework), and the LLM client speaks OpenAI / Anthropic / Gemini over urllib. The optional science extra adds numpy, pandas, matplotlib, scikit-learn, statsmodels, seaborn and openpyxl. PyPI and source installs need Python 3.11 or newer.',
     faq6_t: 'Is it safe? License?',
     faq6_d:
-      'Several layers: a pre-exec classifier screens every agent-authored cell, kernels run under an OS sandbox (Seatbelt on macOS, bubblewrap on Linux) that shows a degraded or fail-closed state, and approvals deny by default when nobody is attending. Since v1.0.3 a network approval reaches only the session that asked, and a Cell’s network traffic goes through a checked egress proxy, in ask mode by default. See the <a href="/docs/security">Security doc</a>. MIT license.',
+      'Several layers: a pre-exec classifier screens every agent-authored cell, kernels run under an OS sandbox (Seatbelt on macOS, bubblewrap on Linux) that shows a degraded or fail-closed state, and approvals deny by default when nobody is attending. Since v1.0.3 a network approval reaches only the session that asked, and a Cell’s web requests go through a checked egress proxy, in ask mode by default; in team mode and under WSL a Cell has no network. v1.0.5 fixes two security problems, one of them on servers that several people share: see the <a href="https://github.com/PKU-YuanGroup/OpenAI4S/security/advisories" target="_blank" rel="noopener">advisories</a> and the <a href="/docs/security">Security doc</a>. MIT license.',
     faq7_t: 'Which platforms can I install on?',
     faq7_d:
       'macOS on Apple Silicon (an ad-hoc-signed DMG), Linux x86_64 (a standalone tarball), Windows x86_64 through WSL2 (a ZIP), PyPI (pip install openai4s, Python 3.11+), which also covers Intel Macs and arm64 Linux, and a linux/amd64 container image on GHCR, with Docker Compose and Kubernetes manifests. Native Windows is not supported: the program refuses to start a kernel there.',
@@ -211,8 +211,8 @@ export const ui = {
   },
 
   zh: {
-    ann_label: 'v1.0.3',
-    ann_body: '安全版本：单元的网络流量现在经过受检查的出口代理',
+    ann_label: 'v1.0.5',
+    ann_body: '安全版本：多人共用的服务器请立即升级',
     ann_cta: '发布说明 »',
 
     hero_sys: '系统',
@@ -228,8 +228,8 @@ export const ui = {
     hero_lead:
       '开源的科研智能体。供应商原生 JSON 工具调用负责编排、权限与审批；计算以 Python 或 R 单元在持久内核中运行，Python 单元运行期间可以调用内核中的 host API。可用火山方舟 ¥9.9/月（≈ US$1.4）套餐上的豆包驱动。',
     hero_cta_star: '在 GitHub 点 Star',
-    hero_cta_clone: '安装 v1.0.3',
-    hero_status: 'v1.0.3 · MIT · 纯标准库核心 · Python ≥ 3.11',
+    hero_cta_clone: '安装 v1.0.5',
+    hero_status: 'v1.0.5 · MIT · 纯标准库核心 · Python ≥ 3.11',
     hero_chip_1: 'JSON 控制平面',
     hero_chip_2: '持久 Python/R 内核',
     hero_chip_3: 'host RPC',
@@ -251,8 +251,8 @@ export const ui = {
     paradigm_new_tag: '内核',
 
     highlights_badge: '规格',
-    highlights_badge_v: 'v1.0.3',
-    highlights_title_a: '1.0.3',
+    highlights_badge_v: 'v1.0.5',
+    highlights_title_a: '1.0.5',
     highlights_title_b: '已交付的能力。',
     highlights_sub: '当前版本的九个组成部分，每一项都在仓库的 README 与文档中有说明。',
 
@@ -262,8 +262,8 @@ export const ui = {
     h2_d: 'ark（doubao · glm · kimi · deepseek）、stepfun（阶跃星辰 Step Plan）、官方 chatgpt · openai_responses · claude · gemini，以及 ollama（云端或本地），统一由 host.llm 封装；在 UI 中切换。',
     h3_t: '科研工作台',
     h3_d: '实时流式事件、带溯源的版本化 Artifact、Action Timeline，以及默认只读的 Notebook。支持分支 fork/激活/revert、2D 化学/基因组/序列/MSA/LaTeX 渲染器、3Dmol 三维结构查看，以及 Markdown 与 .ipynb 导出。',
-    h4_t: '614 个内置 Skill',
-    h4_d: '53 份精选维护的 GPU/模型科学、科研工作流与平台操作配方，加上固定版本、MIT 许可的 GPTomics/bioSkills 全部 561 份配方。大型集合按需搜索。',
+    h4_t: '618 个内置 Skill',
+    h4_d: '57 份精选维护的 GPU/模型科学、材料数据分析、科研工作流与平台操作配方，加上固定版本、MIT 许可的 GPTomics/bioSkills 全部 561 份配方。大型集合按需搜索。',
     h5_t: 'OpenMHS 模拟实验室',
     h5_d: '实验室标签页面向 OpenMHS 市场的 799 台设备：315 台硬件设备跑在 fake 后端上，484 个是仿真，受端点强制的限值、急停与哈希链回执约束。安装、启停与急停始终由人操作。',
     h6_t: 'BYOC 远程算力',
@@ -294,16 +294,16 @@ export const ui = {
     arch_title_b: '两层循环。',
 
     skills_badge: '技能',
-    skills_badge_v: '614 内置',
+    skills_badge_v: '618 内置',
     skills_title_a: 'Skills 是',
     skills_title_b: '代码的配方。',
     skills_sub:
-      '不是 JSON schema：一个 Skill 是一份 SKILL.md，可附带 kernel.py。共内置 614 个，即 53 个精选加上 561 个固定版本的 bioSkills 配方。下方列出部分精选 Skill。',
-    skills_npx: '这些 Skill 在 OpenAI4S 之外也能用。把 53 个精选 Skill 装进 Claude Code（~/.claude/skills）：',
+      '不是 JSON schema：一个 Skill 是一份 SKILL.md，可附带 kernel.py。共内置 618 个，即 57 个精选加上 561 个固定版本的 bioSkills 配方。下方列出部分精选 Skill。',
+    skills_npx: '这些 Skill 在 OpenAI4S 之外也能用。把 57 个精选 Skill 装进 Claude Code（~/.claude/skills）：',
     skills_g1: '结构预测',
     skills_g2: '序列 · 组学 · 对接',
     skills_g3: '蛋白质设计',
-    skills_g4: '化学 · 分子模拟',
+    skills_g4: '化学 · 材料',
     skills_g5: '数据与实证分析',
     skills_g6: '科研工作流 + 平台',
 
@@ -328,9 +328,9 @@ export const ui = {
     qs_title_b: '三条命令。',
     qs_note:
       '启动无需 API Key：在 UI（设置 → 模型）中设置模型。需要完整的 Python + R 科学内核时，先装 micromamba、mamba 或 conda，再运行 ./setup.sh --with-kernel-envs。不启动 UI 跑单个任务：uv run openai4s run "…" -v。',
-    qs_channels: '或安装 1.0.3 发布包',
+    qs_channels: '或安装 1.0.5 发布包',
     qs_channels_note:
-      'DMG 为 ad-hoc 签名，未经公证。通过 PyPI 或源码安装需要 Python 3.11 或更新版本，桌面安装包与容器自带 Python。从 1.0.2 或更早版本升级：先停止守护进程并备份数据目录。1.0.3 会把数据库升到 schema 52，且不支持退回。',
+      'DMG 为 ad-hoc 签名，未经公证。通过 PyPI 或源码安装需要 Python 3.11 或更新版本，桌面安装包与容器自带 Python。升级前先停止守护进程，并备份整个数据目录。1.0.5 首次启动会把数据库升到 schema 54，更早的版本不能再打开它；要退回旧版本，请恢复这份备份。',
     qs_docs: '完整文档 →',
 
     faq_badge: '问答',
@@ -351,10 +351,10 @@ export const ui = {
       '本地不需要 GPU。配置好 provider 后，可通过 ssh:&lt;alias&gt; 把 GPU 作业派发到你自己的机器，或使用内置的 NVIDIA NIM 集成。host.fold 通过 SSH 调用你注册的折叠服务，返回经过校验的 PDB 与逐残基 pLDDT；未配置服务时直接报错，不会伪造结构。',
     faq5_t: '核心真的零依赖吗？',
     faq5_d:
-      '是。引擎与 Web 服务器为纯标准库（http.server + 手写 WebSocket，无框架）；LLM 客户端仅用 urllib 对接 OpenAI / Anthropic / Gemini。可选的 science extra 固定 numpy、pandas 与 matplotlib。通过 PyPI 或源码安装需要 Python 3.11 或更新版本。',
+      '是。引擎与 Web 服务器为纯标准库（http.server + 手写 WebSocket，无框架）；LLM 客户端仅用 urllib 对接 OpenAI / Anthropic / Gemini。可选的 science extra 会安装 numpy、pandas、matplotlib、scikit-learn、statsmodels、seaborn 与 openpyxl。通过 PyPI 或源码安装需要 Python 3.11 或更新版本。',
     faq6_t: '安全吗？许可证？',
     faq6_d:
-      '多层防护：执行前分类器筛查每个由智能体编写的单元；内核运行在操作系统沙箱中（macOS Seatbelt、Linux bubblewrap），降级或 fail-closed 状态会显式呈现；无人值守时审批默认拒绝。自 v1.0.3 起，联网批准只对提出请求的会话生效，单元的网络流量经过受检查的出口代理，默认模式为 ask。详见 <a href="/docs/security">Security 文档</a>。MIT 许可。',
+      '多层防护：执行前分类器筛查每个由智能体编写的单元；内核运行在操作系统沙箱中（macOS Seatbelt、Linux bubblewrap），降级或 fail-closed 状态会显式呈现；无人值守时审批默认拒绝。自 v1.0.3 起，联网批准只对提出请求的会话生效，单元的网络请求经过受检查的出口代理，默认模式为 ask；团队模式和 WSL 下的单元不能联网。v1.0.5 修复了两处安全问题，其中一处影响多人共用的服务器：见<a href="https://github.com/PKU-YuanGroup/OpenAI4S/security/advisories" target="_blank" rel="noopener">安全公告</a>与 <a href="/docs/zh/security">Security 文档</a>。MIT 许可。',
     faq7_t: '可以装在哪些平台上？',
     faq7_d:
       'macOS Apple Silicon（ad-hoc 签名的 DMG）、Linux x86_64（独立 tarball）、经由 WSL2 的 Windows x86_64（ZIP）、PyPI（pip install openai4s，需 Python 3.11+，也适用于 Intel Mac 与 arm64 Linux），以及 GHCR 上的 linux/amd64 容器镜像，附 Docker Compose 与 Kubernetes 清单。不支持原生 Windows：程序会拒绝在那里启动内核。',

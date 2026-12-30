@@ -21,7 +21,7 @@ import { ui } from '~/i18n/dict';
 const GITHUB = 'https://github.com/PKU-YuanGroup/OpenAI4S';
 const ARCH = '/docs/architecture';
 const DOCS = '/docs/';
-const RELEASE = 'https://github.com/PKU-YuanGroup/OpenAI4S/releases/download/v1.0.3';
+const RELEASE = 'https://github.com/PKU-YuanGroup/OpenAI4S/releases/download/v1.0.5';
 const t = ui;
 
 const metadata = {
@@ -44,15 +44,15 @@ top3   = <span class="tok-fn">sorted</span>(hits, key=os.path.getsize, reverse=<
 frames = [<span class="tok-fn">pd.read_csv</span>(f) <span class="tok-kw">for</span> f <span class="tok-kw">in</span> top3]
 <span class="tok-fn">host.save_artifact</span>(<span class="tok-fn">plot</span>(frames))</code></pre>`;
 
-const quickstart = `<pre><code><span class="tok-com">$</span> git clone --recursive --branch v1.0.3 https://github.com/PKU-YuanGroup/OpenAI4S <span class="tok-kw">&amp;&amp;</span> cd OpenAI4S
+const quickstart = `<pre><code><span class="tok-com">$</span> git clone --recursive --branch v1.0.5 https://github.com/PKU-YuanGroup/OpenAI4S <span class="tok-kw">&amp;&amp;</span> cd OpenAI4S
 <span class="tok-com">$</span> ./setup.sh     <span class="tok-com"># one-time: build the environment with uv</span>
 <span class="tok-com">$</span> ./start.sh     <span class="tok-com"># launch the web UI at http://127.0.0.1:8760/</span></code></pre>`;
 
 const channels = [
-  { label: 'macOS · Apple Silicon DMG', href: `${RELEASE}/OpenAI4S-1.0.3-macos-arm64.dmg` },
-  { label: 'Linux · x86_64 tarball', href: `${RELEASE}/OpenAI4S-1.0.3-linux-x86_64.tar.gz` },
-  { label: 'Windows · WSL2 ZIP', href: `${RELEASE}/OpenAI4S-1.0.3-windows-x86_64.zip` },
-  { label: 'PyPI · openai4s 1.0.3', href: 'https://pypi.org/project/openai4s/1.0.3/' },
+  { label: 'macOS · Apple Silicon DMG', href: `${RELEASE}/OpenAI4S-1.0.5-macos-arm64.dmg` },
+  { label: 'Linux · x86_64 tarball', href: `${RELEASE}/OpenAI4S-1.0.5-linux-x86_64.tar.gz` },
+  { label: 'Windows · WSL2 ZIP', href: `${RELEASE}/OpenAI4S-1.0.5-windows-x86_64.zip` },
+  { label: 'PyPI · openai4s 1.0.5', href: 'https://pypi.org/project/openai4s/1.0.5/' },
   {
     label: 'GHCR · container image',
     href: 'https://github.com/orgs/PKU-YuanGroup/packages/container/package/openai4s',
@@ -125,6 +125,10 @@ const skillGroups = [
       'reaction-yield-estimation',
       'reaction-atom-mapping',
       'molecular-dynamics',
+      'raman-phase-identification',
+      'xrd-phase-identification',
+      'sem-particle-analysis',
+      'trpl-decay-analysis',
     ],
     icon: 'tabler:flask',
   },
@@ -182,10 +186,10 @@ const highlights = [
 ];
 
 const stats = [
-  { amount: '614', key: 'stat_1' as const },
+  { amount: '618', key: 'stat_1' as const },
   { amount: '799', key: 'stat_2' as const },
   { amount: '7', key: 'stat_3' as const },
-  { amount: '10', key: 'stat_4' as const },
+  { amount: '18', key: 'stat_4' as const },
   { amount: '¥9.9', key: 'stat_5' as const },
   { amount: '0', key: 'stat_6' as const },
   { amount: '5', key: 'stat_7' as const },
@@ -619,7 +623,7 @@ const faqsZh = [
           <button
             class="o4s-copy font-mono text-xs px-2.5 py-1 rounded-md border transition hover:text-primary"
             style="border-color: color-mix(in srgb, var(--o4s-amber) 30%, var(--o4s-border))"
-            data-copy={`git clone --recursive --branch v1.0.3 https://github.com/PKU-YuanGroup/OpenAI4S && cd OpenAI4S\n./setup.sh\n./start.sh`}
+            data-copy={`git clone --recursive --branch v1.0.5 https://github.com/PKU-YuanGroup/OpenAI4S && cd OpenAI4S\n./setup.sh\n./start.sh`}
             >copy</button
           >
         </div>
