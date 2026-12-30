@@ -6,11 +6,7 @@ interface Props {
 const { class: className = '', density = 48 } = Astro.props;
 ---
 
-<canvas
-  class:list={['o4s-particles', className]}
-  data-o4s-particles
-  data-density={density}
-  aria-hidden="true"></canvas>
+<canvas class:list={['o4s-particles', className]} data-o4s-particles data-density={density} aria-hidden="true"></canvas>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,7 +59,7 @@ const { class: className = '', density = 48 } = Astro.props;
   let motionListening = false;
 
   /* Nolan void dust: warm amber dock-light + cold steel + bone white */
-  const CYAN = { r: 232, g: 184, b: 96 };   // amber
+  const CYAN = { r: 232, g: 184, b: 96 }; // amber
   const VIOLET = { r: 160, g: 175, b: 195 }; // steel
   const CORE = { r: 244, g: 242, b: 238 };
 
@@ -73,8 +69,7 @@ const { class: className = '', density = 48 } = Astro.props;
     g: Math.round(lerp(CYAN.g, VIOLET.g, t)),
     b: Math.round(lerp(CYAN.b, VIOLET.b, t)),
   });
-  const rgba = (c: { r: number; g: number; b: number }, a: number) =>
-    `rgba(${c.r},${c.g},${c.b},${a})`;
+  const rgba = (c: { r: number; g: number; b: number }, a: number) => `rgba(${c.r},${c.g},${c.b},${a})`;
 
   const particleCount = (w: number, h: number, density: number) => {
     const area = w * h;
@@ -147,8 +142,7 @@ const { class: className = '', density = 48 } = Astro.props;
     const x = globalMouseX - rect.left;
     const y = globalMouseY - rect.top;
     const pad = 40;
-    field.mouseInside =
-      x >= -pad && x <= rect.width + pad && y >= -pad && y <= rect.height + pad;
+    field.mouseInside = x >= -pad && x <= rect.width + pad && y >= -pad && y <= rect.height + pad;
     field.mouseX = x;
     field.mouseY = y;
   };

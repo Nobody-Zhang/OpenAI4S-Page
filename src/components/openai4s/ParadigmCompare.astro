@@ -1,7 +1,7 @@
 ---
 /**
- * ReAct vs Code-as-Action comparison.
- * Desktop: 3-col table (aspect | muted old | glowing new).
+ * Two-column comparison (used for the JSON control plane vs the Python/R science plane).
+ * Desktop: 3-col table (aspect | muted left | glowing right).
  * Mobile: stacked per-aspect cards.
  *
  * `a` / `r` / `c` may contain trusted HTML (e.g. <strong>, <code>) — rendered via set:html.
@@ -9,9 +9,9 @@
 export interface ParadigmRow {
   /** Aspect / row label */
   a: string;
-  /** ReAct (old) value */
+  /** Left (muted) column value */
   r: string;
-  /** Code-as-Action (new) value */
+  /** Right (glowing) column value */
   c: string;
 }
 
@@ -21,33 +21,43 @@ interface Props {
   oldTitle?: string;
   /** Column title for the glowing "new" side */
   newTitle?: string;
+  /** Small tag above the muted column title */
+  oldTag?: string;
+  /** Small tag above the glowing column title */
+  newTag?: string;
+  /** Header label of the row-label column */
+  axisLabel?: string;
   class?: string;
 }
 
 const {
   rows,
-  oldTitle = 'ReAct + tool_use',
-  newTitle = 'Code-as-Action',
+  oldTitle = 'JSON control plane',
+  newTitle = 'Python/R science plane',
+  oldTag = 'tools',
+  newTag = 'kernels',
+  axisLabel = 'aspect',
   class: className = '',
 } = Astro.props;
+const ariaLabel = `${oldTitle} / ${newTitle}`;
 ---
 
 <div class:list={['o4s-pc', className]}>
   <!-- ========== Desktop / tablet table ========== -->
-  <div class="o4s-pc__table" role="table" aria-label="ReAct versus Code-as-Action">
+  <div class="o4s-pc__table" role="table" aria-label={ariaLabel}>
     <div class="o4s-pc__thead" role="rowgroup">
       <div class="o4s-pc__tr o4s-pc__tr--head" role="row">
         <div class="o4s-pc__th o4s-pc__th--label" role="columnheader">
-          <span class="o4s-pc__axis">aspect</span>
+          <span class="o4s-pc__axis">{axisLabel}</span>
         </div>
         <div class="o4s-pc__th o4s-pc__th--old" role="columnheader">
-          <span class="o4s-pc__col-tag o4s-pc__col-tag--old">legacy</span>
+          <span class="o4s-pc__col-tag o4s-pc__col-tag--old">{oldTag}</span>
           <span class="o4s-pc__col-title o4s-pc__col-title--old">{oldTitle}</span>
         </div>
         <div class="o4s-pc__th o4s-pc__th--new" role="columnheader">
           <span class="o4s-pc__col-tag o4s-pc__col-tag--new">
             <span class="o4s-pc__led" aria-hidden="true"></span>
-            preferred
+            {newTag}
           </span>
           <span class="o4s-pc__col-title o4s-pc__col-title--new">{newTitle}</span>
         </div>
@@ -72,7 +82,7 @@ const {
   </div>
 
   <!-- ========== Mobile stacked cards ========== -->
-  <div class="o4s-pc__cards" aria-label="ReAct versus Code-as-Action">
+  <div class="o4s-pc__cards" aria-label={ariaLabel}>
     {
       rows.map((row, i) => (
         <article
@@ -80,14 +90,16 @@ const {
           style={`--i: ${i}`}
         >
           <header class="o4s-pc__card-head">
-            <span class="o4s-pc__card-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="o4s-pc__card-index" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
             <h3 class="o4s-pc__card-title" set:html={row.a} />
           </header>
 
           <div class="o4s-pc__card-body">
             <div class="o4s-pc__pane o4s-pc__pane--old">
               <div class="o4s-pc__pane-label">
-                <span class="o4s-pc__col-tag o4s-pc__col-tag--old">legacy</span>
+                <span class="o4s-pc__col-tag o4s-pc__col-tag--old">{oldTag}</span>
                 <span class="o4s-pc__pane-name o4s-pc__pane-name--old">{oldTitle}</span>
               </div>
               <div class="o4s-pc__pane-value o4s-pc__pane-value--old" set:html={row.r} />
@@ -100,8 +112,8 @@ const {
             <div class="o4s-pc__pane o4s-pc__pane--new">
               <div class="o4s-pc__pane-label">
                 <span class="o4s-pc__col-tag o4s-pc__col-tag--new">
-                  <span class="o4s-pc__led" aria-hidden="true"></span>
-                  preferred
+                  <span class="o4s-pc__led" aria-hidden="true" />
+                  {newTag}
                 </span>
                 <span class="o4s-pc__pane-name o4s-pc__pane-name--new">{newTitle}</span>
               </div>
@@ -146,8 +158,11 @@ const {
   }
 
   .o4s-pc__tr--head {
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 6%, var(--o4s-head-bg)) 0%, var(--o4s-head-bg) 100%);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--o4s-cyan) 6%, var(--o4s-head-bg)) 0%,
+      var(--o4s-head-bg) 100%
+    );
     border-bottom: 1px solid var(--pc-border-soft);
   }
 
@@ -349,8 +364,11 @@ const {
     gap: 0.65rem;
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--pc-border-soft);
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--o4s-cyan) 7%, var(--o4s-head-bg)) 0%, var(--o4s-head-bg) 100%);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--o4s-cyan) 7%, var(--o4s-head-bg)) 0%,
+      var(--o4s-head-bg) 100%
+    );
   }
 
   .o4s-pc__card-index {
@@ -404,12 +422,7 @@ const {
     position: absolute;
     inset: 0 auto 0 0;
     width: 2px;
-    background: linear-gradient(
-      180deg,
-      var(--o4s-cyan),
-      var(--o4s-violet),
-      var(--o4s-neon)
-    );
+    background: linear-gradient(180deg, var(--o4s-cyan), var(--o4s-violet), var(--o4s-neon));
     box-shadow: 0 0 12px var(--o4s-glow-strong);
   }
 

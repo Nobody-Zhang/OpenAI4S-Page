@@ -11,7 +11,7 @@ metadata:
   title:
     default: OpenAI4S — Open AI for Scientist
     template: '%s — OpenAI4S'
-  description: 'OpenAI4S is an open-source, pure-stdlib Code-as-Action scientific research agent. It emits real Python/R into a persistent Jupyter-style kernel — not tool_use JSON. Multi-provider LLM behind one host.llm, 24 science Skills, BYOC GPU compute. Runs on Doubao via Volcengine Ark for ¥9.9/month. MIT.'
+  description: 'OpenAI4S is an open-source hybrid scientific research agent with a pure-stdlib core. Provider-native JSON tool calls handle orchestration and permissions; computation runs as Python/R cells in persistent kernels, and a Python cell can call the in-kernel host API. Seven model providers behind one host.llm, 618 bundled Skills, an OpenMHS simulated lab, BYOC GPU compute. Runs on Doubao via Volcengine Ark for ¥9.9/month. MIT.'
   robots:
     index: true
     follow: true

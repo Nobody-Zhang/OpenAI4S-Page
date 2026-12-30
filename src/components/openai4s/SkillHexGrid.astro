@@ -282,8 +282,7 @@ function monoGlyph(index: number): string {
     inset: 0;
     border: 1px solid var(--chip-border);
     background:
-      linear-gradient(145deg, color-mix(in srgb, var(--o4s-cyan) 10%, transparent), transparent 55%),
-      var(--chip-bg);
+      linear-gradient(145deg, color-mix(in srgb, var(--o4s-cyan) 10%, transparent), transparent 55%), var(--chip-bg);
     clip-path: polygon(0.55rem 0, calc(100% - 0.55rem) 0, 100% 50%, calc(100% - 0.55rem) 100%, 0.55rem 100%, 0 50%);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--o4s-cyan) 6%, transparent),
@@ -306,7 +305,9 @@ function monoGlyph(index: number): string {
     line-height: 1.2;
     letter-spacing: 0.01em;
     color: var(--chip-fg);
-    transition: color 0.22s ease, text-shadow 0.22s ease;
+    transition:
+      color 0.22s ease,
+      text-shadow 0.22s ease;
   }
 
   .o4s-skill-hex__chip-mark {
@@ -314,7 +315,10 @@ function monoGlyph(index: number): string {
     font-size: 0.58rem;
     opacity: 0.55;
     color: var(--aw-color-primary);
-    transition: opacity 0.22s ease, color 0.22s ease, text-shadow 0.22s ease;
+    transition:
+      opacity 0.22s ease,
+      color 0.22s ease,
+      text-shadow 0.22s ease;
   }
 
   .o4s-skill-hex__chip-text {
@@ -337,8 +341,7 @@ function monoGlyph(index: number): string {
     --chip-bg: color-mix(in srgb, var(--o4s-cyan) 16%, var(--o4s-surface-solid));
     border-color: var(--chip-border);
     background:
-      linear-gradient(145deg, color-mix(in srgb, var(--o4s-cyan) 28%, transparent), transparent 60%),
-      var(--chip-bg);
+      linear-gradient(145deg, color-mix(in srgb, var(--o4s-cyan) 28%, transparent), transparent 60%), var(--chip-bg);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--o4s-cyan) 22%, transparent),
       0 0 0 1px color-mix(in srgb, var(--o4s-cyan) 28%, transparent),

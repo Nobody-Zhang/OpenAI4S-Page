@@ -4,7 +4,7 @@ interface Props {
   class?: string;
 }
 
-const DEFAULT_PROVIDERS = ['doubao', 'glm', 'kimi', 'deepseek', 'minimax', 'chatgpt', 'claude', 'gemini'];
+const DEFAULT_PROVIDERS = ['ark', 'stepfun', 'chatgpt', 'openai_responses', 'claude', 'gemini', 'ollama'];
 
 const { providers = DEFAULT_PROVIDERS, class: className = '' } = Astro.props;
 const n = providers.length;

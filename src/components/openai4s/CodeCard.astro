@@ -164,12 +164,11 @@ const {
 
   /* Title bar */
   .o4s-console__head {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--console-accent) 10%, var(--o4s-head-bg)) 0%,
-        var(--o4s-head-bg) 100%
-      );
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--console-accent) 10%, var(--o4s-head-bg)) 0%,
+      var(--o4s-head-bg) 100%
+    );
     border-bottom-color: color-mix(in srgb, var(--console-accent) 18%, var(--o4s-border));
   }
 
@@ -256,7 +255,11 @@ const {
 
   .o4s-console__vignette {
     background:
-      radial-gradient(ellipse 90% 70% at 50% 40%, transparent 45%, color-mix(in srgb, var(--console-accent) 6%, transparent) 100%),
+      radial-gradient(
+        ellipse 90% 70% at 50% 40%,
+        transparent 45%,
+        color-mix(in srgb, var(--console-accent) 6%, transparent) 100%
+      ),
       linear-gradient(
         180deg,
         color-mix(in srgb, var(--console-accent) 5%, transparent) 0%,

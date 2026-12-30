@@ -19,8 +19,9 @@ import arkPlan from '~/assets/openai4s/ark-plan.png';
 import { ui } from '~/i18n/dict';
 
 const GITHUB = 'https://github.com/PKU-YuanGroup/OpenAI4S';
-const ARCH = 'https://github.com/PKU-YuanGroup/OpenAI4S/blob/main/docs/architecture.md';
-const DOCS = 'https://github.com/PKU-YuanGroup/OpenAI4S/tree/main/docs';
+const ARCH = '/docs/architecture';
+const DOCS = '/docs/';
+const RELEASE = 'https://github.com/PKU-YuanGroup/OpenAI4S/releases/download/v1.0.5';
 const t = ui;
 
 const metadata = {
@@ -28,7 +29,7 @@ const metadata = {
   ignoreTitleTemplate: true,
 };
 
-const heroCode = `<pre><code><span class="tok-out">In [1]:</span> <span class="tok-kw">from</span> openai4s <span class="tok-kw">import</span> agent
+const heroCode = `<pre><code><span class="tok-out">In [1]:</span> <span class="tok-com"># a Python cell; host is already in the kernel namespace</span>
 
 hits   = [f <span class="tok-kw">for</span> f <span class="tok-kw">in</span> files <span class="tok-kw">if</span> pattern <span class="tok-kw">in</span> <span class="tok-fn">host.read_file</span>(f)]
 top3   = <span class="tok-fn">sorted</span>(hits, key=os.path.getsize, reverse=<span class="tok-kw">True</span>)[:<span class="tok-num">3</span>]
@@ -37,45 +38,67 @@ frames = [<span class="tok-fn">pd.read_csv</span>(f) <span class="tok-kw">for</s
 
 <span class="tok-out">Out[1]:</span> <span class="tok-str">&lt;DataFrame 100000×20&gt;</span> <span class="tok-com">stays resident — only the summary hits context</span></code></pre>`;
 
-const paradigmCode = `<pre><code><span class="tok-com"># ReAct: ~14 round-trips.   OpenAI4S: one code cell.</span>
+const paradigmCode = `<pre><code><span class="tok-com"># ReAct: ~14 round-trips (read → … → filter → sort → plot).   OpenAI4S: one code cell.</span>
 hits   = [f <span class="tok-kw">for</span> f <span class="tok-kw">in</span> files <span class="tok-kw">if</span> pattern <span class="tok-kw">in</span> <span class="tok-fn">host.read_file</span>(f)]
 top3   = <span class="tok-fn">sorted</span>(hits, key=os.path.getsize, reverse=<span class="tok-kw">True</span>)[:<span class="tok-num">3</span>]
 frames = [<span class="tok-fn">pd.read_csv</span>(f) <span class="tok-kw">for</span> f <span class="tok-kw">in</span> top3]
 <span class="tok-fn">host.save_artifact</span>(<span class="tok-fn">plot</span>(frames))</code></pre>`;
 
-const quickstart = `<pre><code><span class="tok-com">$</span> git clone https://github.com/PKU-YuanGroup/OpenAI4S <span class="tok-kw">&amp;&amp;</span> cd OpenAI4S
-<span class="tok-com">$</span> ./setup.sh
-<span class="tok-com">$</span> ./start.sh     <span class="tok-com"># http://127.0.0.1:8760/</span></code></pre>`;
+const quickstart = `<pre><code><span class="tok-com">$</span> git clone --recursive --branch v1.0.5 https://github.com/PKU-YuanGroup/OpenAI4S <span class="tok-kw">&amp;&amp;</span> cd OpenAI4S
+<span class="tok-com">$</span> ./setup.sh     <span class="tok-com"># one-time: build the environment with uv</span>
+<span class="tok-com">$</span> ./start.sh     <span class="tok-com"># launch the web UI at http://127.0.0.1:8760/</span></code></pre>`;
+
+const channels = [
+  { label: 'macOS · Apple Silicon DMG', href: `${RELEASE}/OpenAI4S-1.0.5-macos-arm64.dmg` },
+  { label: 'Linux · x86_64 tarball', href: `${RELEASE}/OpenAI4S-1.0.5-linux-x86_64.tar.gz` },
+  { label: 'Windows · WSL2 ZIP', href: `${RELEASE}/OpenAI4S-1.0.5-windows-x86_64.zip` },
+  { label: 'PyPI · openai4s 1.0.5', href: 'https://pypi.org/project/openai4s/1.0.5/' },
+  {
+    label: 'GHCR · container image',
+    href: 'https://github.com/orgs/PKU-YuanGroup/packages/container/package/openai4s',
+  },
+  { label: 'SHA256SUMS', href: `${RELEASE}/SHA256SUMS` },
+];
 
 const cmpRows = [
-  { a: 'Action unit', r: 'One tool call (JSON)', c: '<strong>An arbitrary program</strong> (a code cell)' },
-  { a: 'Action space', r: 'A fixed menu of tools', c: '<strong>A Turing-complete language</strong> (Python / R)' },
   {
-    a: 'Loops &amp; composition',
-    r: 'Orchestrated over many round-trips',
-    c: 'Done <strong>in one cell</strong> — <code>for</code>, <code>if</code>, comprehensions',
+    a: 'Best for',
+    r: 'workflow, permissions, metadata, services',
+    c: '<strong>computation, analysis, simulation</strong>',
   },
+  { a: 'Action unit', r: 'One ordered native-tool batch', c: '<strong>One complete code cell</strong>' },
   {
-    a: 'Intermediate state',
-    r: "Lives in the model's context (text)",
-    c: 'Lives in <strong>kernel memory</strong> (real objects)',
+    a: 'Composition',
+    r: 'auditable schemas and resource policy',
+    c: '<code>for</code>, <code>if</code>, libraries; Python also has <strong>mid-cell Host RPC</strong>',
   },
-  { a: 'Big objects', r: 'Serialized back into context', c: 'Stay resident; <strong>only a summary returns</strong>' },
-  { a: 'N operations', r: '≈ N model round-trips', c: '<strong>One round-trip</strong> can do many steps' },
-  { a: 'Extending tools', r: 'Change the schema + the host', c: '<code>import</code> a library, or read a Skill' },
+  { a: 'State', r: 'append-only Action Ledger', c: '<strong>kernel memory</strong> + versioned artifacts' },
+  {
+    a: 'Completion',
+    r: 'Engine-owned <code>finalize_response</code>',
+    c: 'Python: <code>host.submit_output(...)</code>; R: no in-cell completion',
+  },
+  { a: 'Extending', r: 'named <code>Tool</code> subclass', c: '<code>import</code> a library or load a Skill' },
 ];
 
 const cmpRowsZh = [
-  { a: '动作单元', r: '一次工具调用 (JSON)', c: '<strong>任意程序</strong>（一个代码单元）' },
-  { a: '动作空间', r: '固定工具菜单', c: '<strong>图灵完备语言</strong>（Python / R）' },
-  { a: '循环与组合', r: '多轮编排', c: '<strong>一个单元内完成</strong> — <code>for</code>、<code>if</code>' },
-  { a: '中间状态', r: '存在模型上下文（文本）', c: '存在<strong>内核内存</strong>（真实对象）' },
-  { a: '大对象', r: '序列化回上下文', c: '常驻；<strong>仅返回摘要</strong>' },
-  { a: 'N 步操作', r: '≈ N 次模型往返', c: '<strong>一次往返</strong>可完成多步' },
-  { a: '扩展工具', r: '改 schema + host', c: '<code>import</code> 库，或读取 Skill' },
+  { a: '适用场景', r: '工作流、权限、元数据、服务', c: '<strong>计算、分析、仿真</strong>' },
+  { a: '动作单元', r: '一个有序原生工具批次', c: '<strong>一个完整代码 Cell</strong>' },
+  {
+    a: '组合方式',
+    r: '可审计 schema 与资源策略',
+    c: '<code>for</code>、<code>if</code>、库；Python 还支持 <strong>Cell 中途 Host RPC</strong>',
+  },
+  { a: '状态', r: '追加式 Action Ledger', c: '<strong>内核内存</strong> + 版本化 Artifact' },
+  {
+    a: '完成方式',
+    r: 'Engine 自有 <code>finalize_response</code>',
+    c: 'Python：<code>host.submit_output(...)</code>；R：无 Cell 内完成信号',
+  },
+  { a: '扩展方式', r: '具名 <code>Tool</code> 子类', c: '导入库或加载 Skill' },
 ];
 
-const providers = ['doubao', 'glm', 'kimi', 'deepseek', 'minimax', 'chatgpt', 'claude', 'gemini'];
+const providers = ['ark', 'stepfun', 'chatgpt', 'openai_responses', 'claude', 'gemini', 'ollama'];
 
 const skillGroups = [
   {
@@ -85,12 +108,37 @@ const skillGroups = [
   },
   {
     label: t.en.skills_g2,
-    items: ['fair-esm2', 'evo2', 'borzoi', 'scgpt', 'scvi-tools', 'diffdock'],
+    items: ['fair-esm2', 'evo2', 'borzoi', 'scgpt', 'scvi-tools', 'single-cell-rna-analysis', 'diffdock'],
     icon: 'tabler:microscope',
   },
-  { label: t.en.skills_g3, items: ['proteinmpnn', 'ligandmpnn', 'solublempnn'], icon: 'tabler:puzzle' },
+  {
+    label: t.en.skills_g3,
+    items: ['proteinmpnn', 'ligandmpnn', 'solublempnn', 'rfdiffusion', 'protein-mutation-enhancement'],
+    icon: 'tabler:puzzle',
+  },
   {
     label: t.en.skills_g4,
+    items: [
+      'retrosynthesis_planning',
+      'single-step-retrosynthesis',
+      'reaction-forward-prediction',
+      'reaction-yield-estimation',
+      'reaction-atom-mapping',
+      'molecular-dynamics',
+      'raman-phase-identification',
+      'xrd-phase-identification',
+      'sem-particle-analysis',
+      'trpl-decay-analysis',
+    ],
+    icon: 'tabler:flask',
+  },
+  {
+    label: t.en.skills_g5,
+    items: ['did-analysis', 'panel-data-preprocessing', 'audit-dataset', 'evaluate-model', 'example_stats'],
+    icon: 'tabler:database',
+  },
+  {
+    label: t.en.skills_g6,
     items: [
       'literature-review',
       'paper-narrative',
@@ -98,9 +146,9 @@ const skillGroups = [
       'pdf-explore',
       'figure-composer',
       'figure-style',
-      'example_stats',
       'remote-compute-ssh',
       'remote-compute-nvidia',
+      'remote-compute-modal',
       'using-model-endpoint',
     ],
     icon: 'tabler:notebook',
@@ -112,6 +160,8 @@ const skillGroupsZh = [
   { ...skillGroups[1], label: t.zh.skills_g2 },
   { ...skillGroups[2], label: t.zh.skills_g3 },
   { ...skillGroups[3], label: t.zh.skills_g4 },
+  { ...skillGroups[4], label: t.zh.skills_g5 },
+  { ...skillGroups[5], label: t.zh.skills_g6 },
 ];
 
 const demos = [
@@ -125,21 +175,25 @@ const demos = [
 
 const highlights = [
   { titleKey: 'h1_t' as const, descKey: 'h1_d' as const, icon: 'tabler:code' },
-  { titleKey: 'h2_t' as const, descKey: 'h2_d' as const, icon: 'tabler:package' },
-  { titleKey: 'h3_t' as const, descKey: 'h3_d' as const, icon: 'tabler:plug-connected' },
-  { titleKey: 'h4_t' as const, descKey: 'h4_d' as const, icon: 'tabler:browser' },
-  { titleKey: 'h5_t' as const, descKey: 'h5_d' as const, icon: 'tabler:cloud-cog' },
-  { titleKey: 'h6_t' as const, descKey: 'h6_d' as const, icon: 'tabler:books' },
+  { titleKey: 'h2_t' as const, descKey: 'h2_d' as const, icon: 'tabler:plug-connected' },
+  { titleKey: 'h3_t' as const, descKey: 'h3_d' as const, icon: 'tabler:browser' },
+  { titleKey: 'h4_t' as const, descKey: 'h4_d' as const, icon: 'tabler:books' },
+  { titleKey: 'h5_t' as const, descKey: 'h5_d' as const, icon: 'tabler:flask-2' },
+  { titleKey: 'h6_t' as const, descKey: 'h6_d' as const, icon: 'tabler:cloud-cog' },
+  { titleKey: 'h7_t' as const, descKey: 'h7_d' as const, icon: 'tabler:share' },
+  { titleKey: 'h8_t' as const, descKey: 'h8_d' as const, icon: 'tabler:database-search' },
+  { titleKey: 'h9_t' as const, descKey: 'h9_d' as const, icon: 'tabler:brain' },
 ];
 
 const stats = [
-  { amount: '24', key: 'stat_1' as const },
-  { amount: '14', key: 'stat_2' as const },
-  { amount: '8', key: 'stat_3' as const },
-  { amount: '206', key: 'stat_4' as const },
+  { amount: '618', key: 'stat_1' as const },
+  { amount: '799', key: 'stat_2' as const },
+  { amount: '7', key: 'stat_3' as const },
+  { amount: '18', key: 'stat_4' as const },
   { amount: '¥9.9', key: 'stat_5' as const },
   { amount: '0', key: 'stat_6' as const },
-  { amount: 'MIT', key: 'stat_7' as const },
+  { amount: '5', key: 'stat_7' as const },
+  { amount: 'MIT', key: 'stat_8' as const },
 ];
 
 const faqsEn = [
@@ -149,6 +203,8 @@ const faqsEn = [
   { title: t.en.faq4_t, description: t.en.faq4_d, icon: 'tabler:cpu' },
   { title: t.en.faq5_t, description: t.en.faq5_d, icon: 'tabler:packages' },
   { title: t.en.faq6_t, description: t.en.faq6_d, icon: 'tabler:shield-check' },
+  { title: t.en.faq7_t, description: t.en.faq7_d, icon: 'tabler:download' },
+  { title: t.en.faq8_t, description: t.en.faq8_d, icon: 'tabler:robot' },
 ];
 const faqsZh = [
   { title: t.zh.faq1_t, description: t.zh.faq1_d, icon: 'tabler:git-branch' },
@@ -157,6 +213,8 @@ const faqsZh = [
   { title: t.zh.faq4_t, description: t.zh.faq4_d, icon: 'tabler:cpu' },
   { title: t.zh.faq5_t, description: t.zh.faq5_d, icon: 'tabler:packages' },
   { title: t.zh.faq6_t, description: t.zh.faq6_d, icon: 'tabler:shield-check' },
+  { title: t.zh.faq7_t, description: t.zh.faq7_d, icon: 'tabler:download' },
+  { title: t.zh.faq8_t, description: t.zh.faq8_d, icon: 'tabler:robot' },
 ];
 ---
 
@@ -312,10 +370,23 @@ const faqsZh = [
       </div>
 
       <div class="o4s-i18n-en">
-        <ParadigmCompare rows={cmpRows} />
+        <ParadigmCompare
+          rows={cmpRows}
+          oldTitle={t.en.paradigm_old_title}
+          newTitle={t.en.paradigm_new_title}
+          oldTag={t.en.paradigm_old_tag}
+          newTag={t.en.paradigm_new_tag}
+        />
       </div>
       <div class="o4s-i18n-zh">
-        <ParadigmCompare rows={cmpRowsZh} oldTitle="ReAct + tool_use" newTitle="Code-as-Action" />
+        <ParadigmCompare
+          rows={cmpRowsZh}
+          oldTitle={t.zh.paradigm_old_title}
+          newTitle={t.zh.paradigm_new_title}
+          oldTag={t.zh.paradigm_old_tag}
+          newTag={t.zh.paradigm_new_tag}
+          axisLabel="维度"
+        />
       </div>
 
       <div class="max-w-4xl mx-auto mt-14">
@@ -466,6 +537,13 @@ const faqsZh = [
       <div class="o4s-i18n-zh">
         <SkillHexGrid groups={skillGroupsZh} />
       </div>
+      <p class="mt-10 text-sm text-muted text-center leading-relaxed">
+        <span class="o4s-i18n-en">{t.en.skills_npx}</span>
+        <span class="o4s-i18n-zh">{t.zh.skills_npx}</span>
+        <code class="o4s-chip ml-1 !whitespace-normal break-all"
+          >npx github:PKU-YuanGroup/OpenAI4S install --all --target claude</code
+        >
+      </p>
     </div>
   </section>
 
@@ -510,6 +588,7 @@ const faqsZh = [
       titleAccent={t.zh.pricing_title_b}
       subtitle={t.zh.pricing_sub}
       freeCtaText="在 GitHub 获取"
+      lang="zh"
       class="o4s-i18n-zh"
     />
   </WidgetWrapper>
@@ -544,7 +623,7 @@ const faqsZh = [
           <button
             class="o4s-copy font-mono text-xs px-2.5 py-1 rounded-md border transition hover:text-primary"
             style="border-color: color-mix(in srgb, var(--o4s-amber) 30%, var(--o4s-border))"
-            data-copy={`git clone https://github.com/PKU-YuanGroup/OpenAI4S && cd OpenAI4S\n./setup.sh\n./start.sh`}
+            data-copy={`git clone --recursive --branch v1.0.5 https://github.com/PKU-YuanGroup/OpenAI4S && cd OpenAI4S\n./setup.sh\n./start.sh`}
             >copy</button
           >
         </div>
@@ -554,8 +633,25 @@ const faqsZh = [
         <span class="o4s-i18n-en">{t.en.qs_note}</span>
         <span class="o4s-i18n-zh">{t.zh.qs_note}</span>
       </p>
+      <p class="o4s-cine-kicker mt-10 mb-4 text-center">
+        <span class="o4s-i18n-en">{t.en.qs_channels}</span>
+        <span class="o4s-i18n-zh">{t.zh.qs_channels}</span>
+      </p>
+      <div class="flex flex-wrap gap-2 justify-center">
+        {
+          channels.map((c) => (
+            <a href={c.href} target="_blank" rel="noopener" class="o4s-pill text-xs !py-1.5 !px-3 hover:text-primary">
+              {c.label}
+            </a>
+          ))
+        }
+      </div>
+      <p class="mt-5 text-xs text-muted text-center leading-relaxed">
+        <span class="o4s-i18n-en">{t.en.qs_channels_note}</span>
+        <span class="o4s-i18n-zh">{t.zh.qs_channels_note}</span>
+      </p>
       <div class="mt-8 flex justify-center">
-        <a href={DOCS} target="_blank" rel="noopener" class="btn-ghost text-sm">
+        <a href={DOCS} class="btn-ghost text-sm">
           <span class="o4s-i18n-en">{t.en.qs_docs}</span>
           <span class="o4s-i18n-zh">{t.zh.qs_docs}</span>
         </a>
@@ -623,12 +719,17 @@ const faqsZh = [
         </span>
       </h2>
       <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
-        <a href={GITHUB} target="_blank" rel="noopener" class="btn-primary inline-flex items-center justify-center gap-2">
+        <a
+          href={GITHUB}
+          target="_blank"
+          rel="noopener"
+          class="btn-primary inline-flex items-center justify-center gap-2"
+        >
           <Icon name="tabler:star" class="w-5 h-5" />
           <span class="o4s-i18n-en">{t.en.hero_cta_star}</span>
           <span class="o4s-i18n-zh">{t.zh.hero_cta_star}</span>
         </a>
-        <a href={ARCH} target="_blank" rel="noopener" class="btn-ghost">
+        <a href={ARCH} class="btn-ghost">
           <span class="o4s-i18n-en">{t.en.cta_arch}</span>
           <span class="o4s-i18n-zh">{t.zh.cta_arch}</span>
         </a>

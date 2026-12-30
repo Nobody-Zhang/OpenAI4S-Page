@@ -28,73 +28,73 @@ const sid = `bm-${Math.random().toString(36).slice(2, 8)}`;
     <defs>
       <!-- Core fill: deep space slate -->
       <linearGradient id={`${sid}-core`} x1="18" y1="20" x2="46" y2="44" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#0c162c" />
-        <stop offset="0.55" stop-color="#060b18" />
-        <stop offset="1" stop-color="#020617" />
+        <stop stop-color="#0c162c"></stop>
+        <stop offset="0.55" stop-color="#060b18"></stop>
+        <stop offset="1" stop-color="#020617"></stop>
       </linearGradient>
 
       <!-- Cyan → violet → emerald edge -->
       <linearGradient id={`${sid}-edge`} x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#e8b860" />
-        <stop offset="0.48" stop-color="#a0afc3" />
-        <stop offset="1" stop-color="#c8d2b4" />
+        <stop stop-color="#e8b860"></stop>
+        <stop offset="0.48" stop-color="#a0afc3"></stop>
+        <stop offset="1" stop-color="#c8d2b4"></stop>
       </linearGradient>
 
       <!-- Secondary edge (orbit ring, reverse sweep) -->
       <linearGradient id={`${sid}-edge2`} x1="56" y1="8" x2="8" y2="56" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#67e8f9" />
-        <stop offset="0.5" stop-color="#c4b5fd" />
-        <stop offset="1" stop-color="#6ee7b7" />
+        <stop stop-color="#67e8f9"></stop>
+        <stop offset="0.5" stop-color="#c4b5fd"></stop>
+        <stop offset="1" stop-color="#6ee7b7"></stop>
       </linearGradient>
 
       <!-- Soft ambient aura -->
       <radialGradient id={`${sid}-aura`} cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#e8b860" stop-opacity="0.28" />
-        <stop offset="42%" stop-color="#a0afc3" stop-opacity="0.1" />
-        <stop offset="72%" stop-color="#e8b860" stop-opacity="0.04" />
-        <stop offset="100%" stop-color="#e8b860" stop-opacity="0" />
+        <stop offset="0%" stop-color="#e8b860" stop-opacity="0.28"></stop>
+        <stop offset="42%" stop-color="#a0afc3" stop-opacity="0.1"></stop>
+        <stop offset="72%" stop-color="#e8b860" stop-opacity="0.04"></stop>
+        <stop offset="100%" stop-color="#e8b860" stop-opacity="0"></stop>
       </radialGradient>
 
       <!-- Multi-layer bloom (soft + mid) — for rings/nodes only -->
       <filter id={`${sid}-glow`} x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="1.1" result="soft" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation="0.45" result="mid" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.1" result="soft"></feGaussianBlur>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.45" result="mid"></feGaussianBlur>
         <feMerge>
-          <feMergeNode in="soft" />
-          <feMergeNode in="mid" />
-          <feMergeNode in="SourceGraphic" />
+          <feMergeNode in="soft"></feMergeNode>
+          <feMergeNode in="mid"></feMergeNode>
+          <feMergeNode in="SourceGraphic"></feMergeNode>
         </feMerge>
       </filter>
 
       <!-- Tighter glow for core stroke — keeps glyph readable at 24px -->
       <filter id={`${sid}-coreGlow`} x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="0.7" result="b" />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="0.7" result="b"></feGaussianBlur>
         <feMerge>
-          <feMergeNode in="b" />
-          <feMergeNode in="SourceGraphic" />
+          <feMergeNode in="b"></feMergeNode>
+          <feMergeNode in="SourceGraphic"></feMergeNode>
         </feMerge>
       </filter>
 
       <!-- Node hotspots -->
       <radialGradient id={`${sid}-nodeCyan`} cx="35%" cy="30%" r="65%">
-        <stop offset="0%" stop-color="#ecfeff" />
-        <stop offset="35%" stop-color="#67e8f9" />
-        <stop offset="100%" stop-color="#0891b2" />
+        <stop offset="0%" stop-color="#ecfeff"></stop>
+        <stop offset="35%" stop-color="#67e8f9"></stop>
+        <stop offset="100%" stop-color="#0891b2"></stop>
       </radialGradient>
       <radialGradient id={`${sid}-nodeViolet`} cx="35%" cy="30%" r="65%">
-        <stop offset="0%" stop-color="#f5f3ff" />
-        <stop offset="35%" stop-color="#c4b5fd" />
-        <stop offset="100%" stop-color="#7c3aed" />
+        <stop offset="0%" stop-color="#f5f3ff"></stop>
+        <stop offset="35%" stop-color="#c4b5fd"></stop>
+        <stop offset="100%" stop-color="#7c3aed"></stop>
       </radialGradient>
       <radialGradient id={`${sid}-nodeEm`} cx="35%" cy="30%" r="65%">
-        <stop offset="0%" stop-color="#ecfdf5" />
-        <stop offset="35%" stop-color="#6ee7b7" />
-        <stop offset="100%" stop-color="#059669" />
+        <stop offset="0%" stop-color="#ecfdf5"></stop>
+        <stop offset="35%" stop-color="#6ee7b7"></stop>
+        <stop offset="100%" stop-color="#059669"></stop>
       </radialGradient>
     </defs>
 
     <!-- Ambient field -->
-    <circle class="o4s-bm-aura" cx="32" cy="32" r="30.5" fill={`url(#${sid}-aura)`} />
+    <circle class="o4s-bm-aura" cx="32" cy="32" r="30.5" fill={`url(#${sid}-aura)`}></circle>
 
     <!-- Outer tech ring (counter-orbits in orbit mode) -->
     <g class="o4s-bm-outer" filter={`url(#${sid}-glow)`}>
@@ -106,16 +106,14 @@ const sid = `bm-${Math.random().toString(36).slice(2, 8)}`;
         stroke-width="0.9"
         stroke-opacity="0.35"
         stroke-dasharray="3.2 4.6"
-        stroke-linecap="round"
-      />
+        stroke-linecap="round"></circle>
       <!-- cardinal ticks -->
       <path
         d="M32 3.2v2.6M60.8 32h-2.6M32 60.8v-2.6M3.2 32h2.6"
         stroke={`url(#${sid}-edge)`}
         stroke-width="1.15"
         stroke-linecap="round"
-        stroke-opacity="0.55"
-      />
+        stroke-opacity="0.55"></path>
     </g>
 
     <!-- Constellation hex + nodes (smooth orbit group) -->
@@ -128,8 +126,7 @@ const sid = `bm-${Math.random().toString(36).slice(2, 8)}`;
         stroke-width="1.15"
         stroke-opacity="0.5"
         stroke-linejoin="miter"
-        fill="none"
-      />
+        fill="none"></path>
       <!-- inner faint brace -->
       <path
         class="o4s-bm-link-inner"
@@ -137,44 +134,43 @@ const sid = `bm-${Math.random().toString(36).slice(2, 8)}`;
         stroke={`url(#${sid}-edge2)`}
         stroke-width="0.7"
         stroke-opacity="0.22"
-        fill="none"
-      />
+        fill="none"></path>
 
       <!-- Nodes: outer g = position (SVG), inner g = pulse scale (CSS; no attr conflict) -->
       <g transform="translate(32 11.5)">
         <g class="o4s-bm-node o4s-bm-node-a">
-          <circle r="3.35" fill={`url(#${sid}-nodeCyan)`} />
-          <circle r="1.15" fill="#ecfeff" fill-opacity="0.95" />
+          <circle r="3.35" fill={`url(#${sid}-nodeCyan)`}></circle>
+          <circle r="1.15" fill="#ecfeff" fill-opacity="0.95"></circle>
         </g>
       </g>
       <g transform="translate(49.75 21.75)">
         <g class="o4s-bm-node o4s-bm-node-b">
-          <circle r="3.35" fill={`url(#${sid}-nodeViolet)`} />
-          <circle r="1.15" fill="#f5f3ff" fill-opacity="0.95" />
+          <circle r="3.35" fill={`url(#${sid}-nodeViolet)`}></circle>
+          <circle r="1.15" fill="#f5f3ff" fill-opacity="0.95"></circle>
         </g>
       </g>
       <g transform="translate(49.75 42.25)">
         <g class="o4s-bm-node o4s-bm-node-c">
-          <circle r="3.35" fill={`url(#${sid}-nodeCyan)`} />
-          <circle r="1.15" fill="#ecfeff" fill-opacity="0.95" />
+          <circle r="3.35" fill={`url(#${sid}-nodeCyan)`}></circle>
+          <circle r="1.15" fill="#ecfeff" fill-opacity="0.95"></circle>
         </g>
       </g>
       <g transform="translate(32 52.5)">
         <g class="o4s-bm-node o4s-bm-node-d">
-          <circle r="3.35" fill={`url(#${sid}-nodeEm)`} />
-          <circle r="1.15" fill="#ecfdf5" fill-opacity="0.95" />
+          <circle r="3.35" fill={`url(#${sid}-nodeEm)`}></circle>
+          <circle r="1.15" fill="#ecfdf5" fill-opacity="0.95"></circle>
         </g>
       </g>
       <g transform="translate(14.25 42.25)">
         <g class="o4s-bm-node o4s-bm-node-e">
-          <circle r="3.35" fill={`url(#${sid}-nodeViolet)`} />
-          <circle r="1.15" fill="#f5f3ff" fill-opacity="0.95" />
+          <circle r="3.35" fill={`url(#${sid}-nodeViolet)`}></circle>
+          <circle r="1.15" fill="#f5f3ff" fill-opacity="0.95"></circle>
         </g>
       </g>
       <g transform="translate(14.25 21.75)">
         <g class="o4s-bm-node o4s-bm-node-f">
-          <circle r="3.35" fill={`url(#${sid}-nodeCyan)`} />
-          <circle r="1.15" fill="#ecfeff" fill-opacity="0.95" />
+          <circle r="3.35" fill={`url(#${sid}-nodeCyan)`}></circle>
+          <circle r="1.15" fill="#ecfeff" fill-opacity="0.95"></circle>
         </g>
       </g>
     </g>
@@ -192,8 +188,7 @@ const sid = `bm-${Math.random().toString(36).slice(2, 8)}`;
         stroke-width="2.2"
         stroke-opacity="0.35"
         fill="none"
-        filter={`url(#${sid}-coreGlow)`}
-      />
+        filter={`url(#${sid}-coreGlow)`}></rect>
       <!-- Hard plate -->
       <rect
         x="20"
@@ -203,16 +198,14 @@ const sid = `bm-${Math.random().toString(36).slice(2, 8)}`;
         rx="4"
         fill={`url(#${sid}-core)`}
         stroke={`url(#${sid}-edge)`}
-        stroke-width="1.35"
-      />
+        stroke-width="1.35"></rect>
       <!-- Corner micro-brackets (sci-fi HUD) -->
       <path
         d="M23 25.2h2.4M23 25.2v2.4M41 25.2h-2.4M41 25.2v2.4M23 38.8h2.4M23 38.8v-2.4M41 38.8h-2.4M41 38.8v-2.4"
         stroke="#67e8f9"
         stroke-width="1"
         stroke-linecap="square"
-        stroke-opacity="0.55"
-      />
+        stroke-opacity="0.55"></path>
       <!-- Chevron prompt — integer-friendly geometry, no blur -->
       <path
         class="o4s-bm-chevron"
@@ -220,10 +213,9 @@ const sid = `bm-${Math.random().toString(36).slice(2, 8)}`;
         stroke="#e8b860"
         stroke-width="2.25"
         stroke-linecap="square"
-        stroke-linejoin="miter"
-      />
+        stroke-linejoin="miter"></path>
       <!-- Underscore cursor -->
-      <rect class="o4s-bm-cursor" x="35.25" y="34.85" width="5.75" height="1.9" rx="0.45" fill="#f4f2ee" />
+      <rect class="o4s-bm-cursor" x="35.25" y="34.85" width="5.75" height="1.9" rx="0.45" fill="#f4f2ee"></rect>
     </g>
   </svg>
 </span>
